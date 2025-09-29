@@ -171,7 +171,7 @@ const Login = () => {
             <div>
               <CardTitle className="text-2xl font-semibold">Admin Login</CardTitle>
               <CardDescription className="text-muted-foreground">
-                Access the SIRIK Streetwear management panel
+                Access the SIRIK management panel
               </CardDescription>
             </div>
           </CardHeader>
