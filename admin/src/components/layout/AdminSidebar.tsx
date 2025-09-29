@@ -90,12 +90,13 @@ export const AdminSidebar = () => {
         {/* Logo Section */}
         <div className="p-6 border-b border-sidebar-border">
           {!isCollapsed ? (
-            <Logo size="md" className="text-sidebar-foreground" />
+            <div className="flex items-center gap-3">
+              <img src={encodeURI('/sirik logo-02_imresizer (2).jpg')} alt="SIRIK" className="h-8 w-8 object-contain" />
+              <span className="font-semibold">SIRIK Admin</span>
+            </div>
           ) : (
             <div className="flex justify-center">
-              <div className="w-8 h-8 bg-gradient-primary rounded-lg flex items-center justify-center">
-                <span className="text-primary-foreground font-bold text-sm">BR</span>
-              </div>
+              <img src={encodeURI('/sirik logo-02_imresizer (2).jpg')} alt="SIRIK" className="h-8 w-8 object-contain" />
             </div>
           )}
         </div>
