@@ -190,7 +190,7 @@ const Login = () => {
                   onChange={handleChange}
                   required
                   className="h-12 bg-input/50 border-border/50 focus:border-primary transition-colors"
-                  placeholder="admin@brelisstreetwear.com"
+                  placeholder="admin@sirik.com"
                 />
               </div>
 
