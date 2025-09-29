@@ -167,7 +167,7 @@ const Login = () => {
       <div className="w-full max-w-md">
         <Card className="glass shadow-premium border-border/50">
           <CardHeader className="text-center space-y-6 pb-8">
-            <Logo className="mx-auto" />
+            <img src={encodeURI('/sirik logo-02_imresizer (2).jpg')} alt="SIRIK" className="mx-auto h-14 w-14 object-contain" />
             <div>
               <CardTitle className="text-2xl font-semibold">Admin Login</CardTitle>
               <CardDescription className="text-muted-foreground">

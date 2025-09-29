@@ -15,12 +15,16 @@ export const Logo: React.FC<LogoProps> = ({ className = '', size = 'md' }) => {
   return (
     <div className={`font-bold tracking-tight flex items-center gap-3 ${sizeClasses[size]} ${className}`}>
       <div className="flex items-center">
-        <img 
-          src="/brelin_white.png" 
-          alt="SIRIK Logo" 
+        <img
+          src={encodeURI('/sirik logo-02_imresizer (2).jpg')}
+          alt="SIRIK Logo"
           className="h-12 w-12 object-contain"
           style={{
             filter: 'drop-shadow(0 2px 4px rgba(0,0,0,0.2))'
+          }}
+          onError={(e) => {
+            // graceful fallback if file name changes
+            (e.currentTarget as HTMLImageElement).src = '/brelin-01.png';
           }}
         />
       </div>
