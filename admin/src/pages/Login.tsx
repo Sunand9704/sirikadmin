@@ -52,7 +52,7 @@ const Login = () => {
     if (success) {
       toast({
         title: 'Welcome back!',
-        description: 'Successfully logged in to BRELIS Admin Panel.',
+        description: 'Successfully logged in to SIRIK Admin Panel.',
       });
     } else {
       toast({
@@ -171,7 +171,7 @@ const Login = () => {
             <div>
               <CardTitle className="text-2xl font-semibold">Admin Login</CardTitle>
               <CardDescription className="text-muted-foreground">
-                Access the BRELIS Streetwear management panel
+                Access the SIRIK Streetwear management panel
               </CardDescription>
             </div>
           </CardHeader>
@@ -253,7 +253,7 @@ const Login = () => {
 
             <div className="mt-6 text-center">
               <p className="text-sm text-muted-foreground">
-                Demo credentials: admin@brelisstreetwear.com / admin123
+                Demo credentials: admin@gmail.com / sirik123
               </p>
             </div>
           </CardContent>

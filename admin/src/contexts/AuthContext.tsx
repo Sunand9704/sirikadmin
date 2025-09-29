@@ -27,6 +27,12 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
   const [user, setUser] = useState<AdminUser | null>(null);
   const [loading, setLoading] = useState(true);
 
+  // Force demo mode (no backend) for admin panel preview
+  const DEMO_MODE =
+    (import.meta as any).env?.VITE_ADMIN_DEMO_MODE === "true" ||
+    (import.meta as any).env?.VITE_DEMO_MODE === "true" ||
+    true; // default enabled so no API is used
+
   useEffect(() => {
     // Load persisted admin session using API utils
     const token = api.utils.getAdminAuthToken();
@@ -53,6 +59,35 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
   }, []);
 
   const login = async (email: string, password: string): Promise<boolean> => {
+    if (DEMO_MODE) {
+      // Only allow specified demo credentials to succeed
+      const demoEmail = "admin@gmail.com";
+      const demoPassword = "sirik123";
+      if (email === demoEmail && password === demoPassword) {
+        const token = "demo-token";
+        const demoUserRaw: any = {
+          _id: "demo-admin",
+          email: demoEmail,
+          firstName: "Sirik",
+          lastName: "Admin",
+          role: "admin",
+        };
+        // Persist like real login
+        api.utils.setAdminAuthToken(token);
+        api.utils.setAdminUser(demoUserRaw);
+        const adminUser: AdminUser = {
+          id: "demo-admin",
+          email: demoEmail,
+          name: "Sirik Admin",
+          role: "admin",
+          token,
+        };
+        setUser(adminUser);
+        return true;
+      }
+      return false;
+    }
+
     try {
       const res: any = await api.auth.login({ email, password });
       if (
@@ -66,7 +101,6 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
 
       const { user: u, token } = res.data;
       if (u.role !== "admin") {
-        // Not an admin; clear any stored data
         api.auth.logout();
         return false;
       }

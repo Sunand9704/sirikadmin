@@ -140,7 +140,7 @@ export const AdminSidebar = () => {
           {!isCollapsed && (
             <div className="px-2">
               <p className="text-sm text-sidebar-foreground font-medium truncate">
-                BRELIS Admin
+                SIRIK Admin
               </p>
               <p className="text-xs text-sidebar-foreground/60 truncate">
                 {user?.email || 'admin@brelisstreetwear.com'}

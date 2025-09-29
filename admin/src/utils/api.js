@@ -12,6 +12,10 @@ const ADMIN_CONFIG = {
   enableAnalytics: import.meta.env.VITE_ENABLE_ADMIN_ANALYTICS === "true",
   debugMode: import.meta.env.VITE_ENABLE_DEBUG_MODE === "true",
 };
+
+// Demo mode: bypass backend and use stubbed responses
+// Force demo mode ON for this preview (no backend)
+const DEMO_MODE = true;
 // ----- LocalStorage keys (admin-specific) -----
 const ADMIN_TOKEN_KEY = "adminAuthToken";
 const ADMIN_USER_KEY = "adminUser";
@@ -47,6 +51,51 @@ const buildQueryString = (params = {}) => {
 
 // Generic request wrapper
 const apiRequest = async (endpoint, options = {}) => {
+  // In demo mode, never hit the network; return minimal empty structures
+  if (DEMO_MODE) {
+    // Map endpoints to empty demo responses mimicking backend shape
+    const makeSuccess = (data) => ({ success: true, data });
+    if (endpoint.startsWith("/products")) {
+      return makeSuccess({ products: [], total: 0 });
+    }
+    if (endpoint === "/orders/admin/recent") {
+      return makeSuccess({ orders: [] });
+    }
+    if (endpoint === "/admin/dashboard/stats") {
+      return makeSuccess({
+        sales: { total: 0, delivered: 0, notDelivered: 0, cancelled: 0 },
+        counts: { orders: 0, users: 0, products: 0 },
+        trends: { recentSales: [], topProducts: [] },
+      });
+    }
+    if (endpoint.startsWith("/admin/analytics")) {
+      return makeSuccess({
+        sales: { total: 0, delivered: 0, notDelivered: 0, cancelled: 0, monthly: [], daily: [] },
+        users: { total: 0, newUsers: [], activeUsers: 0 },
+        products: { total: 0, topSelling: [], categoryBreakdown: [] },
+        orders: { total: 0, statusBreakdown: [], averageOrderValue: 0 },
+      });
+    }
+    if (endpoint.startsWith("/orders")) {
+      return makeSuccess({ orders: [], total: 0 });
+    }
+    if (endpoint.startsWith("/admin/users")) {
+      return makeSuccess({ users: [], total: 0 });
+    }
+    if (endpoint.startsWith("/lookbook")) {
+      if (endpoint.endsWith("/categories")) return makeSuccess({ categories: [] });
+      // List endpoints should return an array directly as this page expects response.data to be an array
+      return makeSuccess([]);
+    }
+    if (endpoint.startsWith("/admin/coins")) {
+      if (endpoint.endsWith("/stats")) return makeSuccess({ total: 0, awarded: 0, redeemed: 0 });
+      if (endpoint.includes("/transactions")) return makeSuccess({ transactions: [], total: 0 });
+      if (endpoint.includes("/users")) return makeSuccess({ users: [], total: 0 });
+    }
+
+    // Default demo success
+    return makeSuccess(null);
+  }
   const token = getAdminAuthToken();
 
   const { method = "GET", body, headers = {}, ...rest } = options;
@@ -111,6 +160,21 @@ const apiRequest = async (endpoint, options = {}) => {
 // ----- Auth (admin) -----
 export const adminAuthAPI = {
   login: async (credentials) => {
+    if (DEMO_MODE) {
+      // Accept any credentials and create a mock admin user
+      const demoUser = {
+        _id: "demo-admin",
+        id: "demo-admin",
+        email: credentials?.email || "admin@example.com",
+        firstName: "Demo",
+        lastName: "Admin",
+        role: "admin",
+      };
+      const token = "demo-token";
+      setAdminAuthToken(token);
+      setAdminUser(demoUser);
+      return { success: true, data: { user: demoUser, token } };
+    }
     const res = await apiRequest("/auth/login", {
       method: "POST",
       body: credentials,
